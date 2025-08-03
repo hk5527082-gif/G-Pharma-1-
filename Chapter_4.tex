@@ -1,0 +1,800 @@
+\chapter{Software Design}
+\label{chapter4}
+In design phase the user, business requirements and technical considerations are all transformed into some suitable form to formulate a product or system, that helps the team members to work collaboratively and make it easier to monitor work progress. In software development life-cycle design phase is the first step towards solution.
+
+\section{System Diagram / Context Level Diagram}
+\noindent This system has the following attributes as shown in Figure 4.1:
+\begin{itemize}
+    \item \textbf{Gul Pharma Owner:} Owner of Gul Pharma project has the control to manage Gul Pharma Project like handling pharmacy accounts, pharmacy requests and administrators account.
+    \item \textbf{Administrators:} Gul Pharma administrators has same access as Gul Pharma Owner but can not make changes to owner account.
+    \item \textbf{Pharmacy Users:} These users use Gul Pharma services through desktop application to perform pharmacy related activities.
+    \item \textbf{Customers:} These users use Gul Pharma services through mobile application to search and order medicine.
+    
+    \item \textbf{Gul Pharma Desktop Application:} The interface provides controls for pharmacy users to perform pharmacy related activities.
+    
+    \item \textbf{DB Server:} Gul Pharma web application and desktop application communicates with database to manage the system.
+    \item \textbf{API:} API's are build with Laravel web application and Gul Pharma mobile application communicates with database through API's to provide services.
+\end{itemize}
+
+
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/diagramss/Use Case Diagram/System Design.png}}
+	\caption{System Diagram}
+\end{figure}
+\newpage
+\section{Low Level Design}
+\begin{itemize}
+\item \textbf {UML} \\
+\noindent In Figure 4.2, Gul Pharma project's web application UML diagram shows how administrator can interact with the web application. It explains the activities of administrator such as: managing pharmacy accounts, pharmacy requests and other administrator accounts.
+
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/UML/uml web.jpg}}
+	\caption{Web Application UML Diagram}
+\end{figure}
+\newpage
+\noindent In Figure 4.3, Gul Pharma project's desktop application UML diagram shows how pharmacy users can interact with the desktop application to use Gul Pharma services and perform their pharmacy related tasks and handle online orders.
+
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/diagramss/Use Case Diagram/DFD 0.png}}
+	\caption{Desktop Application UML Diagram}
+\end{figure}
+\newpage
+\noindent In Figure 4.4, Gul Pharma project's mobile application UML diagram shows how customers can interact with the mobile application. It explain that how customers can search medicine, place online order and track their order.
+
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/diagramss/Use Case Diagram/UMLDiagramAdnroid.png}}
+	\caption{Mobile Application UML Diagram}
+\end{figure}
+\newpage
+\item \textbf{DFD} 
+ \begin{itemize}
+    \item \textbf{Level 0}
+    \\Figure 4.5 shows the basic flow of information among Gul Pharma applications.
+    \begin{itemize}
+        \item Gul Pharma is operated by different users using three applications; web application, desktop application and mobile application.
+        \item Administrators interacts with web application, pharmacy users use Gul Pharma services through desktop application and mobile application facilitates the customers of pharmacies.
+        \item All Gul Pharma applications data is stored in database, the desktop and web application has direct communication with database to access the data while the mobile application communicates through web API to access the data.
+    \end{itemize}
+    \begin{figure}[H]
+    	\centering
+    	\fbox{
+    		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/DFD/level 0.jpg}}
+    	\caption{DFD Level 0}
+    \end{figure}
+    \newpage
+    \item \textbf{Level 1}
+    \\
+    \noindent The flow of the whole system (web application) is shown in Figure 4.6:
+    \begin{itemize}
+        \item User (administrator) needs login credentials to access the system.
+        \item Admin can request password reset link using forgot password page with login id, the system checks the account and connects with SMTP2GO (an email service provider) to send email to account holder email address.
+        \item Email has a link to reset password. By using that link user is asked to enter new password for the account.
+        \item Upon successful login, admin is directed to dashboard immediately.
+        \item Admin can navigate to pharmacies, requests, users, profile, dashboard and can logout which redirect user to login page.
+        \item In pharmacies, admin can approve or reject new pharmacy account registrations, approve a rejected account, cancel active account and activate a cancelled account. Upon action the system communicates with SMTP2GO to send notification email to the pharmacy owner.
+        \item Admin can check new requests to approve or reject and sees a list of closed and rejected requests.
+        \item In users, admin can add other admin accounts, change account password, deactivate and activate them.
+        \item Admin can check account profile to change personal information or password.
+    \end{itemize}
+    \begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16.3cm, keepaspectratio=true]{diagrams/DFD/level 1 web.jpg}}
+    \caption{DFD Level 1 (Web Application)}
+    \end{figure}
+    \noindent The flow of the whole system (desktop application) is shown in Figure 4.7 and Figure 4.8:
+    \begin{itemize}
+        \item User (pharmacy user) needs login credentials to access the system.
+        \item User can request password reset link using forgot password page on web, where link is provided in desktop application. User enters pharmacy id and login id, the system checks the account and connects with SMTP2GO to send email to account holder email address.
+        \item Email has a link to reset password. By using that link user is asked to enter new password for the account.
+        \item Upon successful login, user is directed to dashboard immediately.
+        \item User can navigate to new invoice, new expense, online orders, stock, medicine, generate reports, user accounts, settings, profile, dashboard and can logout which redirect the user to login page.
+        \item User enters medicines in new invoice, the system calculates the bill and generates the invoice saves it to database and redirects the user to print invoice.
+        \item Daily expenses are recorded in new expense which also shows list of expenses for that day.
+        \item Online orders can be handled rather to generate invoice for new order or cancel the order.
+        \item When an invoice is generated for an order the order is set for pending, indicating that the order is to be delivered.
+        \item A pending order can then be set to complete or can also be return and cancel.
+        \item Online orders can be tracked using order id or customer name. An order list  is shown if tracked by customer name to select an order for details.
+        \item In stock, new purchases can be added or imported to inventory and expired products can be returned.
+        \item Stock is bought from sellers, so sellers are also managed from stock > sellers. New seller can be added, while existing sellers information can be changed as well.
+        \item With medicine in menu, user can see medicine list in G Pharma and can update its details. Updating the details sends a change request to administrators as medicine details are shared across all pharmacies registered.
+        \item A medicine not in list can be added and new batch can also be added for a medicine. A change request is sent if batch already exist and user wants to change batch details.
+        \item As medicines are categorized, so list of categories are shown to user and new categories can be added as well.
+        \item Reports are generated for specified dates and user can download the report in PDF format. These reports include purchase report, sale report, expense report, profit\&loss report.
+        \item Desktop application can be operated by many users in pharmacy. These user accounts are managed from user account to make changes and add new users.
+        \item User can change pharmacy information and default values from settings.
+        \item User can change personal information and account password from profile.
+    \end{itemize}
+    \begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16.3cm, keepaspectratio=true]{diagrams/DFD/level 1 desktop 1.jpg}}
+    \caption{DFD Level 1 (Desktop Application)}
+    \end{figure}
+    \begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16.3cm, keepaspectratio=true]{diagrams/DFD/level 1 desktop 2.jpg}}
+    \caption{DFD Level 1 (Desktop Application)}
+    \end{figure}
+    \noindent The flow of the whole system (mobile application) is shown in Figure 4.9:
+    \begin{itemize}
+        \item The customer lands on Home Screen as the customer loads the application. The application communicated through API to get categories list for user to select and search a medicine.
+        \item As the customer searches for a medicine, a map is shown with pin point locations of pharmacies patched through API.
+        \item Customer can select a pharmacy to see medicine details. These details are patched through API. Customer can add the selected pharmacy medicine to cart if facilitated by pharmacy.
+        \item In cart, customer enters personal information for delivery and confirms the items and their quantity to place order.
+        \item Upon placing order, the system uses the API to save the data and customer is redirected to order details screen.
+        \item Order can be tracked from home screen and requires a tracking id to track order.
+        \item Order details are patched from server through API.
+    \end{itemize}
+    \begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16.3cm, keepaspectratio=true]{diagrams/DFD/level 1 mobile.jpg}}
+    \caption{DFD Level 1 (Mobile Application)}
+    \end{figure}
+\end{itemize}
+\item \textbf {ERD} \\
+    \noindent The system has total twenty one tables in ERD in which nine tables (marked as RED COLOR) are created for each pharmacy approved separately as shown in Figure 4.10:
+    \begin{itemize}
+        \item Personal information and login credentials of administrators are stored in "admins" table. To request for forgot password, the information is stored in "adminpasswordresets" table.
+        \item "pharmacy" table holds pharmacy information and pharmacy owner information.
+        \item Default settings of a pharmacy is stored in "defaultsettings" table.
+        \item Information about pharmacy users are in "users" table and "useraccesslevels" table holds user levels like owner, manager and employee.
+        \item A pharmacy user when request a password reset the information is stored in "userpasswordresets" table.
+        \item The table "products" hold list of medicines with categories in "productcategories" table and medicine batches in "batches" table.
+        \item Any change requests by pharmacies are stored in "requests" table.
+        \item The table "productsinpharmacies" holds the data rather a specific product is available at pharmacy or not. This table also provides the informaition about rather to show the product publicly on G Pharma mobile application and is pharmacy facilitating delivery for that product or not.
+        \item Stock is purchased from a seller, so pharmacy seller information is held by "seller" table for that specific pharmacy.
+        \item Purchasing history is added to "purchases" table and stock is added to "stock" table upon purchase.
+        \item The table "returns" retains the history about expired products that were returned.
+        \item Pharmacy expenses are recorded in "expenses" table.
+        \item When a bill is generated for a customer, bill information is stored in "customerbills" table while information about products in that specific bill is stored in "billproducts" table.
+        \item For online orders, the "orders" table has customer order information and "orderproducts" table hold the information about ordered products in that specific order.
+    \end{itemize}
+    \begin{figure}[H]
+    	\centering
+    	\fbox{
+    		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/erd.jpg}}
+    	\caption{ERD}
+    \end{figure}
+\newpage
+\item \textbf{User Interfaces}
+    %%%%%%%%%%% WEB INTERFACE %%%%%%%%%%%
+    \begin{itemize}
+        \item \textbf{Gul Pharma Home Page}
+        \\ Visitors to Gul Pharma website lands on home page, which show a registration button to register a pharmacy on Gul Pharma as shown in Figure 4.11:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/1 home.png}}
+        \caption{Home Page}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy Registration}
+        \\ On registration, pharmacy owner need to enter necessary information of pharmacy and owner itself to register a pharmacy as shown in Figure 4.12:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, height=12cm]{images/Interface/web/2 register.png}}
+        \vspace*{-10mm}
+        \caption{Register Pharmacy}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy User Forgot Password}
+        \\ A link to this page is provided in pharmacy desktop application for user to request a link for forgot password as shown in Figure 4.13:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, height=7cm]{images/desktopss/forgotpassword.png}}
+        \vspace*{-10mm}
+        \caption{Pharmacy User Forgot Password}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy User Forgot Password Email}
+        \\ As shown in Figure 4.14, the user is sent an email to set a new password for their account.
+        
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=10.1cm, keepaspectratio=true]{images/desktopss/forgotpassword.png}}
+        \caption{Pharmacy User Forgot Password Email}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy User Reset Password}
+        \\ Upon clicking on link in email, user is presented with an interface as shown in Figure 4.15 to reset the password for their account.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/5 reset password.png}}
+        \caption{Pharmacy User Reset Password}
+    \end{figure}
+    %%%%%%%%%%%% ADMINISTRATOR %%%%%%%%%%%%
+    \begin{itemize}
+        \item \textbf{Admin Login}
+        \\ With a link known to administrators (/adminlogin) can access admin login page to access admin panel as shown in Figure 4.16:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=6cm, keepaspectratio=true]{images/Interface/web/admin/1 login.png}}
+        \caption{Admin Login}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Admin Forgot Password}
+        \\ If an admin forgets password, admin can reset the password with forgot password link in login page, the system sends and email to admin email which can be used to reset the password as shown in Figure 4.17, Figure 4.18 and Figure 4.19:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=6cm, keepaspectratio=true]{images/Interface/web/admin/2 forgot password.png}}
+        \caption{Admin Forgot Password}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=11cm, keepaspectratio=true]{images/Interface/web/admin/3 forgot password email.png}}
+        \caption{Admin Forgot Password Email}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=6cm, keepaspectratio=true]{images/Interface/web/admin/4 reset password.png}}
+        \caption{Admin Reset Password}
+    \end{figure}
+    %%%%%%%%%%% ADMIN PANEL%%%%%%%%%%%
+    \begin{itemize}
+        \item \textbf{Admin Panel - Dashboard}
+        \\ Upon successful login admin is presented with a dashboard which gives an overview of pharmacy accounts and requests as shown in Figure 4.20:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/5 dashboard.png}}
+        \caption{Admin Panel - Dashboard}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Admin Panel - Pharmacies}
+        \\ On pharmacies page, admin can inspect pharmacies accounts, check their details and can take actions like Approve or Reject new registrations, Approve rejected accounts, Cancel active accounts, Activate cancelled accounts as shown in Figure 4.21, Figure 4.22, Figure 4.23, Figure 4.24 and Figure 4.25:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/6 pharmacies 1.png}}
+        \caption{Admin Panel - Pharmacies New Registrations}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/6 pharmacies 2.png}}
+        \caption{Admin Panel - Pharmacies Rejected Registrations}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/6 pharmacies 3.png}}
+        \caption{Admin Panel - Active Pharmacies}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/6 pharmacies 4.png}}
+        \vspace*{-10mm}
+        \caption{Admin Panel - Pharmacies Cancelled Accounts}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=8.5cm, keepaspectratio=true]{images/Interface/web/admin/6 pharmacies 5.png}}
+        \vspace*{-2mm}
+        \caption{Admin Panel - Pharmacy Details}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Admin Panel - Pharmacy Account Action Email}
+        \\ Upon taking an action on pharmacy account, the pharmacy owner is notified with an email as shown in Figure 4.26 and Figure 4.27:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=11cm, keepaspectratio=true]{images/Interface/web/admin/6 pharmacies 1 email 1 accept.png}}
+        \vspace*{-2mm}
+        \caption{Admin Panel - Pharmacy Account Approved or Activated Email}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=11cm, keepaspectratio=true]{images/Interface/web/admin/6 pharmacies 1 email 2 reject.png}}
+        \vspace*{-2mm}
+        \caption{Admin Panel - Pharmacy Account Rejected or Cancelled Email}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Admin Panel - Pharmacies Requests}
+        \\ On requests page, admin can take action like approve and reject pharmacy request and can check request details as shown in Figure 4.28, and Figure 4.29:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/7 requests 1.png}}
+        \caption{Admin Panel - Pharmacies Requests}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=10cm, keepaspectratio=true]{images/Interface/web/admin/7 requests 2.png}}
+        \caption{Admin Panel - Pharmacy Request Detail}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Admin Panel - Users}
+        \\ On user's page, admin can manage other administrator accounts and can take action like activate account, deactivate account and change password and can check account details as shown in Figure 4.30, Figure 4.31 and Figure 4.32:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/8 users 1.png}}
+        \caption{Admin Panel - Users}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/8 users 2 details.png}}
+        \caption{Admin Panel - User Details}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/8 users 3 change password.png}}
+        \caption{Admin Panel - Change User Password}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Admin Panel - Profile}
+        \\ Admin can change his/her account information and change account password from profile age as shown in Figure 4.33:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/web/admin/9 profile.png}}
+        \caption{Admin Panel - Profile}
+    \end{figure}
+    %%%%%%%%%%%%%% DESKTOP %%%%%%%%%%%%%%
+    \newpage
+    \begin{itemize}
+        \item \textbf{Pharmacy (Desktop Application) - Login}
+        \\ With desktop application installed, the user requires pharmacy id, login id and password to login as shown in Figure 4.34:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, keepaspectratio=true]{images/desktopss/login.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy (Desktop Application) - Login}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Dashboard}
+        \\ Upon successful login user is presented with a dashboard which gives an overview of online orders and expiring medicines as shown in Figure 4.35:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, keepaspectratio=true]{images/desktopss/dashboard.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - Dashboard}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Invoice}
+        \\ Customers bills are generated from new invoice as shown in Figure 4.36 and Figure 3.37 shows print of invoice for thermal printer.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, keepaspectratio=true]{images/desktopss/GeneralInvoice.png}}
+        \vspace{-3mm}
+        \caption{Pharmacy - Invoice}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=11cm, keepaspectratio=true]{images/Interface/desktop/3 invoice 2.png}}
+        \vspace{-3mm}
+        \caption{Pharmacy - Print Invoice}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Expense}
+        \\ All expenses for day are shown in list on left side, on the right-side user can add new expense for today as shown in Figure 4.38: 
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, keepaspectratio=true]{images/desktopss/expe}}
+        \vspace{-2mm}
+        \caption{Pharmacy - Expense}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - New Order}
+        \\ A list of online order is shown for new orders, pending orders, completed orders, cancelled orders as shown in Figure 4.39:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, keepaspectratio=true]{images/desktopss/NewPurchase.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - New Orders}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - New Order}
+        \\ Order detail shows customer information and list of ordered products. Two actions are available for new orders; cancel order or generate invoice to proceed with the order as shown in Figure 4.40:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=14.9cm, keepaspectratio=true]{images/Interface/desktop/5 new order 2.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - New Order}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Pending Order}
+        \\ A pending order has three actions; complete the order, return and cancel the order, and show invoice as shown in Figure 4.41:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=14.9cm, keepaspectratio=true]{images/Interface/desktop/6 pending order.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - Pending Order}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Completed Order}
+        \\ A completed order has an option to show invoice as shown in Figure 4.42:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/7 completed order.png}}
+        \caption{Pharmacy - Completed Order}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Cancelled Order}
+        \\ A cancel order only shows order details as shown in Figure 4.43:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15.1cm, keepaspectratio=true]{images/Interface/desktop/8 cancelled order.png}}
+        \caption{Pharmacy - Cancelled Order}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Track Order}
+        \\ An order can be tracked using order id which directly redirects to order details and order can also be tracked using customer name which will show a list of orders to select from as shown in Figure 4.44:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=14.4cm, keepaspectratio=true]{images/Interface/desktop/9 track order.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - Track Order}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - New Purchase}
+        \\ Add products to inventory, a new purchase is to be made or can also be imported form .xls file using the option on top right corner as shown in Figure 4.45:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=14.4cm, keepaspectratio=true]{images/desktopss/NewPurchase.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - New Purchase}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Inventory}
+        \\ Figure 4.46 shows list of stock products in inventory and can be filtered using name, formula or category. To update a stock in inventory user needs to double click which shows an interface to make changes to that stock as shown in Figure 4.47:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15.7cm, keepaspectratio=true]{images/Interface/desktop/11 inventory 1.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Inventory}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15.7cm, keepaspectratio=true]{images/Interface/desktop/11 inventory 2.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Inventory Update}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Getting Expired}
+        \\ Figure 4.48 shows list of stock products that are getting expired. Double clicking a stock redirect user to return the stock which is then listed under returned as shown in Figure 4.49 and Figure 4.50:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/desktopss/ShortExpirey.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Getting Expired}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/desktopss/Expired.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Return Getting Expired}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/desktopss/SaleReturn.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Returned}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Sellers}
+        \\ List of sellers are shown and can be edited by double clicking a seller. User can also add new seller information as shown in Figure 4.51 and Figure 4.52:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/sale}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Sellers}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/14 sellers 2.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - New Seller}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - New Medicine}
+        \\ Figure 4.53 and Figure 4.54 shows how user can add new medicine and new batch in G Pharma project:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/desktopss/NewProduct.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - New Medicine}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/16 new batch.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - New Batch}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Manage Medicine}
+        \\ User can see G Pharma medicines list and can submit change request for a specific medicine by double clicking from the list as shown in Figure 4.55 and Figure 4.56:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/17 manage medicine 1.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Manage Medicine}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/17 manage medicine 2.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Change Request}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Categories}
+        \\ List of medicine categories are shown and new categories can be added as shown in Figure 4.57:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/desktopss/Catigories.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Categories}
+    \end{figure}
+    \newpage
+    \begin{itemize}
+        \item \textbf{Pharmacy - Purchase report}
+        \\ System can generate purchase report, sales report, expense report and profit\&loss report and these reports can be saved in PDF format by clicking "Get Report" as shown in Figure 4.58, Figure 4.59, Figure 4.60, Figure 4.61, Figure 4.62, Figure 4.64, Figure 4.65 and Figure 4.6:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, keepaspectratio=true]{images/desktopss/AllPurchase.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - Purchase Report}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, height=9cm]{images/desktopss/NewPurchase.png}}
+        \vspace{-2mm}
+        \caption{Pharmacy - Purchase Report in PDF }
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/sales}}
+        \caption{Pharmacy - Sales Report}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/desktopss/NewSale.png}}
+        \caption{Pharmacy - Sales Report in PDF}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/21 expense report.png}}
+        \caption{Pharmacy - Expense Report}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/PDF/expense.jpg}}
+        \caption{Pharmacy - Expense Report in PDF}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/22 profit loss report.png}}
+        \caption{Pharmacy - Profit \& Loss Report}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/PDF/profit loss.jpg}}
+        \caption{Pharmacy - Profit \& Loss Report in PDF}
+    \end{figure}
+    \newpage
+    \begin{itemize}
+        \item \textbf{Pharmacy - User Accounts}
+        \\ Pharmacy user accounts listed and can be edited by double clicking an account. A new user account can be created from "Add New User" button as shown in Figure 4.67, Figure 4.68 and Figure 4.69:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/desktopss/UserTypes.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - User Accounts}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/23 user accounts 2.png}}
+        \vspace{-8mm}
+        \caption{Pharmacy - Update User Account}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=15cm, keepaspectratio=true]{images/Interface/desktop/23 user accounts 3.png}}
+        \caption{Pharmacy - New User Account}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Settings}
+        \\ Pharmacy information and default setting can be updated from settings as shown in Figure 4.70:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/24 settings.png}}
+        \caption{Pharmacy - Settings}
+    \end{figure}
+    \begin{itemize}
+        \item \textbf{Pharmacy - Profile}
+        \\ Click on user's name on bottom left corner to access account profile where user can make change to account information and can change password as shown in Figure 4.71:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=16cm, keepaspectratio=true]{images/Interface/desktop/25 profile.png}}
+        \caption{Pharmacy - Profile}
+    \end{figure}
+    %%%%%%%%%%%%%% MOBILE %%%%%%%%%%%%%%
+    \newpage
+    \begin{itemize}
+        \item \textbf{Mobile Application - Home Screen}
+        \\ From home screen customers can search for a medicine or track an order as shown in Figure 4.72:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=9cm, keepaspectratio=true]{images/Interface/mobile/1 home screen.jpg}}
+        \caption{Mobile Application - Home Screen}
+    \end{figure}
+    \newpage
+    \begin{itemize}
+        \item \textbf{Pharmacies Map Screen}
+        \\ Pharmacies are shown on map for the searched medicine as shown in Figure 4.73:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=9cm, keepaspectratio=true]{images/Interface/mobile/2 map screen.jpg}}
+        \caption{Pharmacies Map Screen}
+    \end{figure}
+    \newpage
+    \begin{itemize}
+        \item \textbf{Medicine Details}
+        \\ Upon selecting a pharmacy on map, a card is shown with medicine details of that pharmacy and can add to cart if facilitated by that pharmacy as shown in Figure 4.74:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=9cm, keepaspectratio=true]{images/purchase}}
+        \caption{Medicine Details}
+    \end{figure}
+    \newpage
+    \begin{itemize}
+        \item \textbf{Cart}
+        \\ Cart contains the item to order and customer can enter personal information to complete the order as shown in Figure 4.75:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=9cm, keepaspectratio=true]{images/Interface/mobile/4 cart screen.jpg}}
+        \caption{Cart}
+    \end{figure}
+    \newpage
+    \begin{itemize}
+        \item \textbf{Track Order}
+        \\ From the home screen, customer can track order by entering tracking id as shown in Figure 4.76:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=9cm, keepaspectratio=true]{images/Interface/mobile/5 track order.jpg}}
+        \caption{Track Order}
+    \end{figure}
+    \newpage
+    \begin{itemize}
+        \item \textbf{Order Details}
+        \\ Order details are shown with order status as shown in Figure 4.77:
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \fbox{
+        \includegraphics[width=9cm, keepaspectratio=true]{images/Interface/mobile/6 track order screen.jpg}}
+        \caption{Order Details}
+    \end{figure}
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
+\section{High Level Design}
+\subsection{Architecture Design}
+\noindent The architecture or structure of the whole system is shown in Figure 4.78.
+\begin{itemize}
+    \item The project G Pharma has three applications and has three different type users for each application.
+    \item Administrators uses web application; Pharmacy workers desktop application and Customer uses mobile application.
+    \item The web application and desktop application are stored on web server and both communicates directly with database.
+    \item Web application is to be run on web server, accessing it through a web browser.
+    \item Pharmacy owner can download the desktop application from web server to be used on their local computer.
+    \item The mobile application works on API's build with Laravel (the web application) to communicate with the server.
+    \item The mobile application can be downloaded form Play Store to be used on mobile devices (Android).
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=15cm, keepaspectratio=true]{diagrams/architecture diagram.jpg}}
+	\caption{Architecture Diagram}
+\end{figure}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

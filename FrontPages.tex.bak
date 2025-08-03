@@ -1,0 +1,104 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\dedication{
+{\LARGE Dedicated to }\\
+My Loving Parents \\
+ \textbf{``DAJI \& MOR BI BI"} \\ 
+ My Wife, Brothers \& Sisters \\ 
+Especially to my Baby Doll Daughter \\
+\textbf{JAVARIA SHAH} \\
+to My Champs \\
+\textbf{SYED AJMAL SHAH} \\
+\textbf{SYED JAMAL SHAH} \\
+\textbf{SYED KAMAL SHAH}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\declaration{
+Dalta declaration wachawa.
+	
+\begin{table}[h]
+	\centering
+			\begin{tabular}{lp{2.5in}p{1.4in}}
+			\tabularnewline
+			\tabularnewline
+			\tabularnewline
+			\tabularnewline
+				Date: \underline{Decemeber, 2020}  &&\\
+				&&\rule{\linewidth}{0.1mm}\\
+				&& Ghulam Sarwar Khan  \\
+		\end{tabular}
+		
+\end{table}
+ }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\acknowledgementtext{
+First, I want to thank ALLAH Almighty for giving me the opportunity, strength and courage for doing this PhD thesis. HE has been the biggest source of strength and support for me.
+
+The endeavors, struggle, guidance and supervision of my supervisor Prof. Dr. M. Daud Awan and Co-supervisor Prof. Dr. Malik Sikandar Hayat Khiyal would always be written in my memory through thick and thin.  It has been an honor to have them as my supervisors. I am grateful for all their contributions of time, ideas, and knowledge to make my research experience productive, exciting and a milestone in my life. The joy and enthusiasm they have for research was contagious and motivational for me even during tough times in my research. Without their guidance, motivation, and endless support it would have been impossible to remain sustainable in the obscure situations and hurdles. Their willingness to encourage and guide me to contribute tremendously to my research. Above all I would like to appreciate the degree of patience and care of my supervisors at every moment of my research work.
+
+I am very thankful to all the faculty of Computer Science for immeasurable productive knowledge that will remain with me throughout my life and will be great source of guidance and enlightenment. I have learned countless things from them.
+
+I am very thankful to Dr. Arif Ur Rahman for the immense support throughout my thesis for useful ideas, motivations, and for time he gave me whenever I needed. I have no words to thank Dr. Arif Ur Rahman; Allah may bless him with countless happiness.
+
+Lastly, I would like to thank my family for all their prayers, love and encouragement. The moral support of all my family member was the mainstream to complete my dissertation especially my father ``Daji" and mother ``Mor Bi Bi" who always remember me in their prayers and give me not only moral support, but also assist me fiscally and this research would certainly not have completed without them. My loving, supportive and encouraging Brothers, Sisters, Wife and children (Javaria Shah, Ajmal Shah Khan and Jamal Shah Khan) in all my pursuit are so appreciated.
+
+
+\\ Thank you
+\\ \textit{Muzammil Khan}
+ }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\abstracttext{
+%  \hskip\parindent
+% Abstract Area
+The news generation in the digital environment is ...
+
+In summary, the performance of different measures has been evaluated individually for linking digital news articles in the digital news story archive to make sure the accessibility of these news articles in the future from enormous collection. 
+}
+ 
+\def\abbreviationsList{
+%  \hskip\parindent
+% Abbreviations List Area
+\begin{table}[htbp]
+  \centering
+  %\caption{Precision and Recall for WHTDL}
+    \begin{tabular}{p{1.5cm} p{10cm}}
+    %\hline
+     CRMH & Common Ratio Measure for Headings  \\ %\hline
+		 CRMS &	Common Ratio Measure for Stories  \\ %\hline
+		 CRMDL &	Common Ratio Measure for Dual Languages  \\ %\hline
+		 CF &	Collaborative Filtering  \\ %\hline
+		 CB &	Content Base  \\ %\hline
+		 CT & Common Terms	  \\ %\hline
+		 DNSA &	Digital News Story Archive  \\ %\hline
+		 DNSE &	Digital News Story Extractor  \\ %\hline
+		 DNSP &	Digital News Story Preservation  \\ %\hline
+		 EngN & English News	  \\ %\hline
+		 HTSDL & Heading Terms based Similarity for Dual Languages	  \\ %\hline
+		 ISO &	International Standard Organization  \\ %\hline 
+		 NESDL & Named Entities based Similarity for Dual Languages	  \\ %\hline
+		 NS & News Story	  \\ %\hline
+		 OCR & Optical Character Recognition	  \\ %\hline
+		 SCTP &	Similarity based on Common Term Position  \\ %\hline
+		 SMTW &	Similarity Measure based on Transliteration Words  \\ %\hline
+		 SNEH &	Similarity based on Named Entities in Headings  \\ %\hline
+		 SNES &	Similarity based on Named Entities in Stories   \\ %\hline
+		 TF &	Term Frequecy  \\ %\hline
+		 TT &	Total Terms  \\ %\hline
+		 WHTDL &	Weighted Heading Terms for Dual Languages  \\ %\hline
+		 WWW & World Wide Web  \\ %\hline
+		 XML & Extensible Markup Language  \\ %\hline
+		 UrN & Urdu News  \\ %\hline
+     UT &	Uncommon Terms  \\ %\hline
+		 \end{tabular}%
+  %\label{prerecWHTDL}%
+\end{table}%
+}
+ 

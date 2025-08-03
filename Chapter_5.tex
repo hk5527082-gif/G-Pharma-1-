@@ -1,0 +1,299 @@
+\chapter{Software Testing}
+\label{chapter5}
+The section provides details on how to test the project, generates plans and includes the plans to test the project. Some of these tests are performed to test, verify and check the performance and quality of the project and find out the flaws. This document provides details of the test plans using this testing program which is referred to as the Gul Pharma. The aim of this document lies in an opportunity to reveal the examples of the techniques of testing and verification/validation of the information.
+\section{Aim}
+\noindent It is with the help of this document that the test methods of the project are planned, organized and maintained. This document contains a large set and even comprehensive collection of cases to test providing the project with the ability to meet its end without issues in both of the applications on the different platforms. The objectives of the test plan of G Pharma are as follows: (a) to classify and prioritize the requirements to be tested, (b) to discuss the testing strategy which should be applied, (c) to select the test cases and (d) to discuss expected results of each of the test cases.
+\section{Test Approach}
+\noindent The project testing plan contains several tests that have different and unique test cases. Testing ensures that G Pharma project has no bugs, and this is the most important and leading objective of these tests. Tester tests the mechanics, levels, and scenes in the project and makes sure it has no mistakes.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Test Cases}
+
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{Login}
+\label{tab:pharmacyregistration}\\
+\hline
+\textbf{Test Case ID:}                                                                                                               & 01 \hspace{11cm}                                                                                                                                              \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                                              &  User must have login credentials and be assigned a role (Admin/Operator)                                                                                                             \\ \hline
+\textbf{Steps}                                                                                                                       &                                                                                                                                                  \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Open Gul Pharma Application\\ 2) Enter username and password on the login screen\\ 3) Enter the Login button
+\\ 4) The credentials will be verified by system using the database\\ 5) User will be directed to the Dashboard\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                                                    & To verify successful login with valid credentials                                                                                                                             \\ \hline
+\textbf{Result:}                                                                                                                     & User logged in successfully and redirected to Dashboard                                                                                                                          \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{2cm}
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{New Product}
+\label{tab:adminlogin}\\
+\hline
+\textbf{Test Case ID:}                                                      & 02 \hspace{11cm}                                                                                       \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                     & Product and strength must be defined in Product Master                                                                   \\ \hline
+\textbf{Steps}                                                              &                                                                                           \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Go to Product Management\\ 2) Click on Add New Product\\ 3) Click Save button\\ 4) Verify product appears in Product List\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                           & To add a new product to inventory                                                    \\ \hline
+\textbf{Result:}                                                            & Product added successfully in Product Master                                                                          \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Please add the following required packages to your document preamble:
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{New Purchase}
+\label{tab:newadminaccount}\\
+\hline
+\textbf{Test Case ID:}                                                                                          & 03 \hspace{11cm}                                                                                                                             \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                         & A purchase invoice is to be created for an existing supplier                                                                                         \\ \hline
+\textbf{Steps}                                                                                                  &                                                                                                                                 \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Navigate to Purchase Module\\ 2) Select Supplier from search button\\ 3) Add Products with quantity and price\\ 4) Click Save Invoice\\ 5) Verify invoice saved and stock updated\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                               & To create a purchase invoice and add purchased stock                                                                                             \\ \hline
+\textbf{Result:}                                                                                                & Purchase invoice created and stock updated                                                                                                    \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{2cm}
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{Customer Payment}
+\label{tab:pharmacyuserlogin}\\
+\hline
+\textbf{Test Case ID:}                                                             & 04 \hspace{11cm}                                                                                                \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                            & Customer Invoice should exist for payment                                                           \\ \hline
+\textbf{Steps}                                                                     &                                                                                                    \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Navigate to Customer Payment section\\ 2) Select Customer from search\\ 3) Select Pending Invoice\\ 4) Enter payment amount\\ 5)Click Save Payment\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                  & To record customer payment against an invoice                                                             \\ \hline
+\textbf{Result:}                                                                   & Payment recorded and invoice balance updated                                                                                   \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Please add the following required packages to your document preamble:
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{Displaying Daily Sale in Android Application}
+\vspace{-4mm}
+\label{tab:newinvoice}\\
+\hline
+\textbf{Test Case ID:}                                                                                                                       & 05 \hspace{11cm}                                                                                                                                                    \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                                                      & Admin logged into Mobile Application                                                                                                                              \\ \hline
+\textbf{Steps}                                                                                                                               &                                                                                                                                                        \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Open Gul Pharma Mobile Application\\ 2) Navigate to Sales Reports\\ 3) Select Daily Summary\\ 4) API fetches data from SQL through endpoint\\ 5) View Daily Sales Summary\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                                                            & To fetch daily sales report through API in mobile app                                                                                                                      \\ \hline
+\textbf{Result:}                                                                                                                             & Daily sales report displayed successfully                                                                                                                                \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{-2mm}
+% Please add the following required packages to your document preamble:
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{New Sale}
+\vspace{-5mm}
+\label{tab:newexpense}\\
+\hline
+\textbf{Test Case ID:}                                                                                  & 06 \hspace{11cm}                                                                                                     \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                 & Admin must be logged into Desktop Application                                                                                       \\ \hline
+\textbf{Steps}                                                                                          &                                                                                                         \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Navigate to Sales Module\\ 2) Click on New Sale\\ 3) Select Customer and Product\\ 4) Enter Quantity and Price\\ 5) Click Save button\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                       & To create a new sale invoice                                                                                 \\ \hline
+\textbf{Result:}                                                                                        & New Sale saved                                                                                           \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{-2mm}
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{New User}
+\vspace{-4mm}
+\label{tab:newpurchase}\\
+\hline
+\textbf{Test Case ID:}                                                                               & 07 \hspace{11cm}                                                                                                           \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                              & Admin must have User Management access                                                                                       \\ \hline
+\textbf{Steps}                                                                                       &                                                                                                               \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Admin must have User Management access\\ 2) Click on Add New User\\ 3) Fill user details (Name, Role, Password)\\ 4) Click Save button\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                    & To add new purchase to inventory                                                                              \\ \hline
+\textbf{Result:}                                                                                     & To add a new user to the system                                                                                     \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{Accounts}
+\vspace{-4mm}
+\label{tab:importstock}\\
+\hline
+\textbf{Test Case ID:}                                                                       & 08                                                                                                                                \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                      & Admin must be in Account Settings module                                                                                                           \\ \hline
+\textbf{Steps}                                                                               &                                                                                                                                   \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Navigate to Account Head\\ 2) Click Add New Head\\ 3) Enter Account Head Name\\ 4) Click Save\\ 5) Similarly, Add-Account Control and Sub-Control\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                            & To manage account heads, controls, and sub-controls                                                                     \\ \hline
+\textbf{Result:}                                                                             & Accounts saved successful                                                                                                         \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{New Customer}
+\vspace{-4mm}
+\label{tab:newseller}\\
+\hline
+\textbf{Test Case ID:}                                                                                                   & 09 \hspace{11cm}                                                                                                                            \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                                  & To save seller details                                                                                                         \\ \hline
+\textbf{Steps}                                                                                                           &                                                                                                                                \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Login to Gul Pharma desktop application\\ 2) Navigate to User Setting \\ 3) Click Add New Customer button\\ 4) Enter necessary information about Customer\\ 5) Click Save button\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                                        & To add new Customer                                                                                                   \\ \hline
+\textbf{Result:}                                                                                                         & Customer added successful                                                                                                        \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{New Supplier}
+\vspace{-4mm}
+\label{tab:newmedicine}\\
+\hline
+\textbf{Test Case ID:}                                                                                       & 10 \hspace{11cm}                                                                                                                               \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                      & Admin should be logged into Desktop Application                                                                                                \\ \hline
+\textbf{Steps}                                                                                               &                                                                                                                                   \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Navigate to Supplier Module\\ 2) Click on Add New Supplier\\ 3) Enter Supplier Details (Name, Contact, Email)\\ 4) Click the Save button\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                            & To add new Supplier                                                                                     \\ \hline
+\textbf{Result:}                                                                                             & Supplier added successful                                                                                                         \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{Product New Batch}
+\vspace{-4mm}
+\label{tab:newbatch}\\
+\hline
+\textbf{Test Case ID:}                                                                                            & 11 \hspace{11cm}                                                                                                                               \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                           & Product must exist in Product Master                                                                                          \\ \hline
+\textbf{Steps}                                                                                                    &                                                                                                                                   \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Navigate to Batch Management under Product Module\\ 2) Click on Add New Batch\\ 3) Select Product through search\\ 4) Enter Batch Details (Batch No, MFG Date, EXP Date, Purchase Price, Sale Price)\\ 5) Click the Save button\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                                 & To add new batch                                                                                                                  \\ \hline
+\textbf{Result:}                                                                                                  & Batch added successful                                                                                                            \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Please add the following required packages to your document preamble:
+% \usepackage[normalem]{ulem}
+% \useunder{\uline}{\ul}{}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}[c]{|ll|}
+\caption{New Category}
+\vspace{-4mm}
+\label{tab:newcategory}\\
+\hline
+\textbf{Test Case ID:}                                                                                    & 12 \hspace{11cm}                                                                                                                 \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Pre-condition:}                                                                                   & To submit category name                                                                                             \\ \hline
+\textbf{Steps}                                                                                            &                                                                                                                     \\
+\multicolumn{2}{|l|}{\begin{tabular}[c]{@{}l@{}}1) Login to Gul Pharma desktop application\\ 2) Navigate to Categories under Stock in the menu\\ 3) Enter a new category name\\ 4) Click the Add Category button\end{tabular}} \\ \hline
+\textbf{Purpose:}                                                                                         & To add new category                                                                                                 \\ \hline
+\textbf{Result:}                                                                                          & Category added to list successful                                                                                   \\ \hline
+\end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+

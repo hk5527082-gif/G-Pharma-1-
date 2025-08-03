@@ -1,0 +1,194 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{report}
+\usepackage[paper=portrait,pagesize]{typearea}
+\usepackage{pdflscape}
+\usepackage{graphicx} 
+\usepackage{pdfpages}
+\usepackage{setspace}
+\usepackage[top=1in, bottom=1.4in, left=1in, right=1in]{geometry}
+\usepackage[USenglish]{babel}
+\usepackage{url}
+\usepackage[utf8]{inputenc}
+%\usepackage[square]{natbib}
+\usepackage{hyperref}
+\usepackage{amsmath} 
+
+\hypersetup{
+    unicode=false,          % non-Latin characters in Acrobat? bookmarks
+    pdftoolbar=true,        % show Acrobat? toolbar?
+    pdfmenubar=true,        % show Acrobat? menu?
+    pdffitwindow=true,     % window fit to page when opened
+    pdfstartview={FitH},    % fits the width of the page to the window
+    pdftitle={G Pharma},    % title
+    pdfauthor={Haider Hussain, Faizan Arif},     % author
+    pdfsubject={BS-SE Thesis},   % subject of the document
+    pdfcreator={Latex},   % creator of the document
+    pdfproducer={Latex}, % producer of the document
+    pdfkeywords={Pharmacy} {Pharmacy Software} {Pharmacy Management}, 
+								% list of keywords
+    pdfnewwindow=true,      % links in new window
+    colorlinks=true,       % false: boxed links; true: colored links
+    linkcolor=blue,          % color of internal links
+    citecolor=green,        % color of links to bibliography
+    filecolor=magenta,      % color of file links
+    urlcolor=cyan           % color of external links
+}
+\usepackage{cite}
+\def\itemizeSKIP{\vspace{-12pt}}
+
+%////////// new packages //////////////////////////////////
+\usepackage{bchart}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amssymb}
+\setcounter{tocdepth}{2}
+\usepackage{float}
+\usepackage{arabtex} 
+\usepackage{longtable}
+\usepackage[nottoc]{tocbibind} %Adds "References" to the table of contents
+\usepackage{array} 
+%\usepackage[table]{xcolor}
+
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{setspace}
+\usepackage[compact]{titlesec}
+ 
+%\titlespacing{\section}{2pt}{*0}{*0}
+\titlespacing{\subsection}{0pt}{*0}{*0}
+\titlespacing{\subsubsection}{0pt}{*0}{*0}
+
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{5\p@}% %%% removed!
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \huge\bfseries \@chapapp\space \thechapter
+        \par\nobreak
+        \vskip 15\p@
+     \fi
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 12\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{10\p@}% %%% removed!
+  {\parindent \z@ \raggedright
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries  #1\par\nobreak
+    \vskip 20\p@
+  }}
+\makeatother
+
+%//////////// for back referencing ////////////////////////
+
+\begin{document}
+\addtocontents{toc}{\protect\enlargethispage*{\baselineskip}}
+%////////// Title Page /////////////////////////////////////
+\input{TitlePage}
+
+%////////////////// Front Pages ///////////////////////////
+\input{FrontPages}
+%
+
+\pagenumbering{roman}
+\setcounter{page}{4}
+\addcontentsline{toc}{chapter}{Dedication}
+\chapter*{Dedication} 
+\noindent This thesis work is dedicated to our supervisor, Mr nazir jan and Mr mumtaz khan, who has been a constant source of support and encouragement during the challenges. We are truly thankful
+for having with us also to our beloved parents, teachers, and friends, and to those who have played a very vital role in our life and completion of the project.
+\clearpage
+
+\addcontentsline{toc}{chapter}{Declaration}	
+\chapter*{Declaration} 
+\noindent We hereby declare that we are the authors of this dissertation. The work submitted in this dissertation is the result of our own research, except where otherwise stated.
+\\\\\textbf{Nafees Ahmad\\Hasnain Ali\\November, 2025}
+\clearpage
+
+\addcontentsline{toc}{chapter}{Acknowledgment}
+\chapter*{Acknowledgment}
+\noindent First of all, we are thankful to ALMIGHTY ALLAH who has given us strength, patience, and knowledge of choosing such an effective project. We would especially like to acknowledge the efforts of our supervisor Ms Iqra Saleem who provided the right guidance and advice during crucial moments and motivated us on each and every stage of this project. In the end, we would like to thank our parents whose support helped us to come this far.
+% First of all, we are thankful to ALMIGHTY ALLAH who has given us strength, patience, and knowledge of choosing such an effective project. Lots of people played an important role in completing this project. We thank our teachers whose effort has brought us to this stage. We would especially like to acknowledge the efforts of our supervisor Ma'am Iqra Saleem who provided the right guidance and advice during crucial moments and motivated us on each and every stage of this project. Her guidance and experience proved very helpful in the progress of this project. As a result of which, we have made this project successfully. My grateful thanks also goes to the entire Computer Science department of the City University of Sciences and Information Technology Peshawar, the H.O.D Dr.Arshad Ahmad and all lecturers who prepared me from the base of computer science.
+
+% \noindent Last and certainly not least, we would like to thank our parents whose support helped us to come this far. The people whose efforts served as fuel to our achievements are many in number and cannot be thanked implicitly. God bless them (Ameen).
+% \clearpage
+ 
+\addcontentsline{toc}{chapter}{Abstract}
+\chapter*{Abstract}
+Pharmaceutical distribution business needs accurate mechanism of inventory, financial transaction and product life-cycle tracking to attain regulatory compliances and efficiencies in businesses. To this project comes the development of a Medicine Distribution wholesale management system that has its backend plotted on C#.NET Framework that leaves to the SQL server at the back side and that on its turn has an access limit done through APIs that is put in place on Laravel. The system will manage the suppliers and customers, purchases and sales, returns, payments, stock batches, expiry dates and the accounting functions and the software is in terms of the roles and desktop-based application. Primary business types involved in the solution are the ones that are wholesale in nature and the key concerns brought about by wholesale medicine business are the tracking of the expired medicines, preparation of the financial statements, and management of trade between the suppliers and the customers. Using the laravel APIs, they were able to access quality reports at real-time using mobile gadgets which enhances decision making by the owners and managers of the business. The advantage of the system introduced is that it is secure, scalable, and easy to use but it is biased by the needs of distributors of medicine. It also reduces the human effort and reduces error rate and gives a visibility of the stock and finance with easy to use the reporting and also provides a mobile connectivity. The project signifies the radical transformation to the computerization of the  whole process of wholesale distribution of medicines that is the automated and tech approach toward the manual one.
+\clearpage
+
+\renewcommand{\contentsname}{Table of Contents}
+%\addcontentsline{toc}{chapter}{Table of Contents}
+\tableofcontents 
+\clearpage
+
+\newcommand*{\BeginNoToc}{%
+  \addtocontents{toc}{%
+    \edef\protect\SavedTocDepth{\protect\the\protect\value{tocdepth}}%
+  }%
+  \addtocontents{toc}{%
+    \protect\setcounter{tocdepth}{-10}%
+  }%
+}
+\newcommand*{\EndNoToc}{%
+  \addtocontents{toc}{%
+    \protect\setcounter{tocdepth}{\protect\SavedTocDepth}%
+  }%
+}
+
+
+\BeginNoToc
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\EndNoToc
+%\addcontentsline{toc}{chapter}{List of Tables}
+%\listoftables 
+
+
+
+%\addcontentsline{toc}{chapter}{List of Figures}
+%\listoffigures
+
+
+% \chapter*{List of Abbreviations}
+% \abbreviationsList
+% \clearpage
+
+
+
+\pagenumbering{arabic}
+\input{Chapter_1}
+\input{Chapter_2}
+\input{Chapter_3}
+\input{Chapter_4}
+\input{Chapter_5}
+\input{Chapter_6 (Optional)}
+
+
+%\input{Chapter_7}
+
+%\input{appendixOne} % for pdf files
+
+\clearpage
+\addcontentsline{toc}{chapter}{Conclusion}	
+\chapter*{Conclusion} 
+\noindent The Gul Pharma Inventory Management System does not fail to automate and streamline the central business activities of stock management, sales, purchase, payment, returns, and reporting by complementing a C desktop application with a shared SQL Server database, as well as a mobile application that enables admin reporting through APIs daily, weekly, monthly, and yearly of sale and purchase reports. The system will guarantee synchronization of data in real-time, the control of access to it by the roles, and effective financial tracking, which will decrease the amount of manual labor and will enhance the effectiveness of operations. The system has a modular design, structured databases and rigorous testing, which means the system is reliable and scalable in handling pharmaceutical inventory management and other business operations.
+
+\clearpage
+
+\appendix
+\include{appendixOne}
+%\include{appendixThree}
+
+%\bibliographystyle{apalike-url}
+\bibliographystyle{ieeetr}
+\renewcommand{\bibname}{References}
+\bibliography{Bibliography}
+\end{document}

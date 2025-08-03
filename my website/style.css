@@ -1,0 +1,177 @@
+body {
+
+} 
+.container { 
+    background-color: white; 
+    height: 100%; 
+    width: 100%; 
+   
+    flex-direction: row;  
+     flex-wrap: wrap; 
+    
+     flex-flow: column; 
+     justify-content: space-between; 
+     align-items: center;
+    align-content: flex-end; 
+ } 
+ .item { 
+     height: 50px; 
+     width: 50px; 
+}
+ .item1 { 
+     background-color:chocolate; 
+}
+.item2 { 
+     background-color: blue; 
+}
+ .item3 { 
+    background-color: blueviolet; color: chocolate; 
+    
+}
+ .item4 { 
+    background-color: bisque; color: tomato; 
+    
+}
+.item5 { 
+     background-color: cadetblue; color: turquoise; 
+    
+
+}
+.item6 { 
+     background-color: yellowgreen; color: yellow; 
+    
+}
+ 
+/* .container 
+{
+
+}
+    .card {
+        width: 300px;
+        height: 250px;
+
+        background-color: grey;
+    }
+    .card_img {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .card_img img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .card_text {
+        width: 100% ;
+        height: 270px;
+        background-color: lightblue;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card_text h1 {
+        font-size: large;
+    }
+    .card_text p {
+        letter-spacing: 1px;
+    }
+
+    .card_text button {
+        font-size: 25px;
+        background-color: blueviolet;
+       text-align: center;
+        color: aliceblue;
+        padding: 6px;
+        width: 100px;
+        font-size: medium;
+        flex-wrap: wrap;
+        align-items: center;
+        border: 3px solid salmon;
+        border-radius: 15px;
+        
+    }
+    .card_text button:hover {
+        background-color: antiquewhite;
+        color: red;
+        align-content: center;
+    }  */
+............................................................
+    /* .Container {
+        width: 100%;
+        height: 100vh;
+        background-color: burlywood;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .Card {
+        width: 300px;
+        height: 450px;
+        background-color: rgb(203, 198, 190);
+      }
+      .card__img {
+        width: 300px;
+        height: 250px;
+      }
+      .card__img img {
+        width: 300px;
+        height: 250px;
+        position: relative;
+      }
+      .card__text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 5px;
+        padding: 0px 8px;
+        
+      }
+      /* .card__text span {
+       
+        color: yellow;
+        font-size: 22px; */
+      /* } */
+      /* .card__text h4 {
+        
+        font-size: 17px;
+        text-align: top;
+        te
+      }
+      .card__text button {
+        padding: 6px;
+        border: 2px rgb(101, 65, 47) solid;
+        color: rgb(29, 29, 82);
+        border-radius: 3px;
+        font-weight: bold;
+      }
+      .card__text button:hover {
+        border: 2px rgb(255, 196, 0) solid;
+        color: white;
+        background-color: rgb(195, 0, 255);
+      } */ \
+      .item1 {
+    collor::after;
+    margin: 20;
+    :read-write::content::after;
+    .container{
+      color: yellow;
+      width: 20px;
+      margin-left: auto;
+
+      .item5{
+      background-color: aqua;
+      columns: 2px;
+      margin-bottom: auto;
+      align-items: center;
+      
+      .item2{
+        bottom: 23px;
+        color: brown;
+        height: auto;
+        width: max-content;
+        

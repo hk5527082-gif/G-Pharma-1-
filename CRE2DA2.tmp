@@ -1,0 +1,74 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{appendixOne}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent \textbf{{\huge Appendix}}\\
+
+\noindent \textbf{Adding text to the template }\\
+\noindent Paste in text from other documents, highlight headings and then use Word’s list of styles to specify the level heading it is (Heading 1 for chapter titles, Heading 2 for sections of chapters, Heading 3 for subsections, etc.) Don’t hand format each heading—let the style definition do that. Your main body text should be styled as “Normal.” The table of contents (TOC) at the beginning of the document will detect where your headings are and automatically fill in page numbers in the TOC as you edit (see section 1.5 for more about TOCs.) If you paste text into the template from another source, you may be bringing that source’s style formatting with it, so be sure that you have your headings and text identified with the correct style. If your TOC suddenly starts showing whole paragraphs of text, that means those paragraphs in the document are actually styled as headings; find them, highlight and style as “normal.” Update your TOC and things should be resolved.\\
+\noindent \textbf{How to add Figure in Latex }\\
+
+
+\noindent begin\{figure\}\[htbp\]
+\\centerline\{\includegraphics\{tonebow.jpg\}\}
+\\caption{This is an image from a text that uses color to teach music.}
+\\label\{fig\}
+\\end\{figure\}
+ 
+h: here, where the figure appears in the text (use can always just use \[h\] )
+t: top,  top of the current page.
+b: bottom of the current page.
+p: page, top of the next available float space (sometimes end up being the end of the document).
+
+These are then arranged in your preferred order of priority.  
+
+What is\\centerline?  This centers the image.  *This IEEE conference template example uses centerline, but usually \\centering is preferable.  
+\newpage
+\begin{figure}[!h]
+	\centering
+		\includegraphics[scale = 1]{images/Book.PNG}
+	\caption{Books}
+\end{figure}
+
+
+\noindent \textbf{Adding a Table}\\
+\noindent Adding a table in portrait page orientation is not difficult. To add a caption, highlight the entire table, right click and choose Caption…as you would with a figure. However, for tables, you should choose Label: Table and Position: Above selected item.\\
+
+
+\begin{table}[!h]
+	\caption{Added table}\\
+	\vspace{5mm}
+	\centering
+		\begin{tabular}{|p{2 cm}|p{2 cm}|p{2 cm}|p{2 cm}|p{2 cm}|p{2 cm}|}
+		\hline
+			\textbf{AAA} & \textbf{BBB} & \textbf{CCC} & \textbf{DDD} & \textbf{EEE} & \textbf{FFF}\\
+			\hline
+			 1  & 2 & 3 & 4 & 5 & 6  \\
+			\hline
+				8 & 9 & 10 & 11 & 12 & 13 \\
+			\hline
+
+		\end{tabular}
+\label{tab:AddedTable}\\
+\end{table}
+
+
+
+\noindent \textbf{Updating your TOC and Lists of Figures and Tables}\\
+\noindent To update the table of contents, the list of figures or the list of tables (they are found back in the roman numeral pages,) go back to that TOC or list and right click on it. Choose Update field and then Update entire table. All page number references are inserted and/or updated automatically.  Do this every time you open the document. Frequently (and especially for long documents) the TOC will “grab” page numbers before the whole document is loaded, which results in a wacky TOC. \\
+
+\noindent \textbf{Adding a Table in Landscape Orientation}\\
+\noindent Adding a table, figure or other content in landscape orientation is a little more tricky, as your page number must still appear as if you are in portrait orientation. To do this, you must insert two section break- next page (which is not just a page break, be careful that you get the one under section break types!) Go to the view menu and change to normal (draft) if you are not there already. You should see two double lines labeled Section Break (Next Page). Place your cursor between these section breaks and go to the file menu and choose Page Setup…  You should chose landscape orientation, and make sure that your margins are as follows: top 1.5 inches, other sides 1inch. Also, be sure that you have chosen Apply to This section or you will make the rest of (or maybe all) your document landscape oriented. \\
+\noindent The next part, dealing with page numbers, can be difficult depending on the version of Word that you are using. This template was developed in MS Word 2003; there is documentation available for other versions of Word online. If these steps don’t work, you can find alternate workarounds by searching for “adding portrait numbers to landscape pages.” \\
+\noindent After this is done, you can click on the page number of the landscape page and drag it to the left side of the page, which will be the bottom once it is stacked with other portrait pages. To orient the page number in the correct direction: while the page \\
+You can add a caption to your content just as you would in portrait view. This is shown on the next page…\\
+
+\newpage
+\begin{landscape}
+\begin{figure}[h]
+	\centering
+		\includegraphics{images/scope2b.jpg}
+	\caption{Graph}
+\end{figure}
+\end{landscape}
+
+\newpage

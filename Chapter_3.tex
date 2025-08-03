@@ -1,0 +1,339 @@
+%\chapter{Defined Model of this Study}
+\label{chapter3}
+
+\chapter{Software Requirements Specification}
+Software Requirement Specifications (SRS) would define the perfect system of software
+The one that is to be developed is how to think. In this chapter we are presenting the non functional requirements.
+The functional requirements that make reference to functions that user does with the aid of the system.
+SRS is the parent document because of other documents like design specification, project
+The statements of works relate to management document. In addition, as well it explains
+It constitutes the required knowledge to enhance the performance of the product by meeting the requirements of all the stakeholders [4].
+This chapter presents the requirements gathering process, functional requirements groupings The requirements gathering process The requirements gathering process is a process through which requirements are identified and documented This process should be goals oriented Choosing and grouping requirements should not be influenced by the characteristics of the functional requirements In conducting this process, the information appropriated by this process should be a combination of information that is:
+Non-functional requirements, use cases detail and requirements of data input of the given company, which will be referred to as Gul Pharma.
+
+\section{Requirement Elicitation}
+\noindent All the below requirements is the collection of requirements that are self-assessed, or discussed with department staff and pharmacies, some of the requirements are suggested by project advisor.\\
+\subsection{Self-Assessed}
+\noindent A simple and easy to operate system operating pharmacy related activities, a POS system
+where the drugs are stocked and purchases dealt with as well as sales made by pharmacies. A mobile
+application that will access the stock data in order to have the customer identify the required medicine
+looking for. Some of the reports produced by the system include purchase, the sale, profit and loss report.
+it also captures costs up to the final report and also creates expense report.
+\subsection{From Department Staff}
+\noindent Include an option for Users which plays a different role in software.
+\subsection{From FYP Advisor}
+\noindent Stock Move Must be Include which will play a vital role in Stock Batch, Stock In and Stock Out.\\
+
+\noindent The two major perspectives of System Requirements are Functional Requirements and Non-Functional Requirements.
+
+
+\section{Functional Requirements}
+\noindent Functional requirements are basically what the system do. The requirements must meet the user goals and it should specify the functionality of software that the developer implements. The system must provides the following functionalities illustrated in Table 3.1:
+
+\begin{longtable} {|p{2 cm}|p{13 cm}|}
+	\caption{Functional Requirements (FR)}
+    \label{tab:ref-fun-req}
+    
+	\hline
+	    \textbf{FR} & \textbf{Description}
+	\hline
+	 
+    \textbf{FR-1} & Add,update and delete system user\\
+    \hline
+    
+    \textbf{FR-2} & Giving specific role to users. \\
+    \hline
+    
+    \textbf{FR-3} & Add New Supplier and managing there records. \\
+    \hline
+    
+    \textbf{FR-4} & Handle to return products in both Sale and Purchase. \\
+    \hline
+    
+    \textbf{FR-5} & Create Customer Invoice and Details of Product. \\
+    \hline
+    
+    \textbf{FR-6} & Track Sales history Per Customer. \\
+    \hline
+    
+    \textbf{FR-7} & Adding Stock and Managing the Stock Movement. \\
+    \hline
+    
+    \textbf{FR-8} & Track Available Products and Monitor expirey date and trigger short expirey medicines. \\
+    \hline
+    
+    \textbf{FR-9} & Accounting and Financial Transactions. \\
+    \hline
+    
+    \textbf{FR-10} & Generate and print invoices , payment receipts and return. \\
+    \hline
+    
+    \textbf{FR-11} & View and export daily,weekly,monthly,and yearly reports. \\
+    \hline
+    
+    \textbf{FR-12} & Allow Android app to fetch daily/weekly/yearly/ reports. \\
+    \hline
+    
+    
+	 
+\end{longtable}\\
+
+\section{Non-Functional Requirements}
+\noindent Those requirements that affect the system as a whole. Non-Functional Requirements are very important and must be for a quality system. These are quality characteristics. Non-functional requirements are those requirements that are not directly concerned with the specific function delivered by the system. Non-functional requirements of the system are illustrated in Table 3.2:
+% Please add the following required packages to your document preamble:
+% \usepackage{graphicx}
+\vspace{1.5cm}
+\begin{longtable} {|p{4.5 cm}|p{10.5 cm}|}
+
+	\caption{Non-Functional Requirements (NFR)}
+    \label{tab:ref-nonfun-req}
+    
+	\hline
+	    \textbf{NFR} & \textbf{Description}
+	\hline
+	 
+    \textbf{NFR-1: Usability} & The system will have to process the actions of the users (generating invoices or reports etc.) in 2-3 seconds many times under regular load. \\
+    \hline
+    
+    \textbf{NFR-2: Reliability} & It should be created so that when the system receives more data (products, invoices, stock), it does not slow down the performance. Warnings (e.g. of expired ones, or stock-at-threshold) must be clearly shown.  \\
+    \hline
+    
+    \textbf{NFR-3: Reusability} & During the interruption of the system, all financial and stock transactions have to be recorded properly. The software has to be compatible with any Windows computer that has .NET framework and SQL Server. Android application / app has to be compatible with android 6.0 (Marshmallow) and above. \\
+    \hline
+	 
+\end{longtable}\\
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Use-Cases/ Hierarchical Input Process Output}
+\noindent As Figure 3.1 depicts, a use case diagram has clarified the  Gul Pharma dsktop application. Admin,Operator and mini-admin must have a credential to log in the desktop application and get access to admin panel. If one of them
+forgot password, link can be requested to there email and the system can provide them with an individualized link. Then after successful verification the user can change their password.
+%%%%%%%%%%%%% DIAGRAM %%%%%%%%%%%%%
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=15cm, height=12.8cm]{diagrams/diagramss/UseCase/LoginUseCase.png}}
+	\caption{Login Module Use Case Diagram}
+\end{figure}
+%%%%%%%%%%%%% TABLE %%%%%%%%%%%%%
+\noindent Table 3.3 shows description of login module use case diagram.
+% Please add the following required packages to your document preamble:
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}{|c|cc|}
+\caption{Login Module}
+\label{tab:loginmodule}\\
+\hline
+\textbf{Main Scenarios}   
+& \multicolumn{1}{c|}{\textbf{Serial No}}  
+& \textbf{Steps}   
+                                     \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Login with Credentials} 
+ & \multicolumn{1}{c|}{1}
+& User provides username and password; validated from SQL                                                         \\ \hline
+\textbf{Forgot Password/Username} 
+ & \multicolumn{1}{c|}{2}
+&User clicks forgot link; system checks email and sends reset \\ \hline
+\textbf{Email Link to Account Email}                                                              & \multicolumn{1}{c|}{3}} 
+& Unique token link is sent to the registered email
+\textbf{Change Password/Username}                                                             & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}User uses reset form to set new password or update username\end{tabular}}                                                        \\ \hline
+\textbf{Main Scenarios}                                                             & \multicolumn{1}{c|}{\textbf{Serial No}}                        & \textbf{Steps}                                                                                                                                  \\ \hline
+Create Purchase Invoice                                                              & \multicolumn{1}{c|}{1}                                         & Select supplier and enter products with quantity                                                                                             \\ \hline
+\begin{tabular}[c]{@{}c@{}}Purchase Return\end{tabular}              & \multicolumn{1}{c|}{1}                                         & \begin{tabular}[c]{@{}c@{}}Return items to supplier and reduce stock\end{tabular}                       \\ \hline
+\begin{tabular}[c]{@{}c@{}}View Purchase Report\end{tabular} & \multicolumn{1}{c|}{1}                                         & \begin{tabular}[c]{@{}c@{}}Show purchase history by supplier/date\end{tabular}                                      \\ \hline
+\end{longtable}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent Following is a use case diagram (Fig.3.3) to describe briefly, the relation between pharmacy users and Gul Pharma web and desktop application. registering of pharmacy by a pharmacy owner can be done by using web application. Pharmacy users desktop application users get their pharmacy related work done. Any user of pharmacy (owner, manager and employees) will be able to create invoice, add expenses, online orders (new, pending, complete, cancel order), view online orders, track online orders, add new stock purchase, import stock via file, search in the inventory, return expiring products, add new batch to medicines, make change request to medicines and batch information, make changes to his or her personal account profile.
+And pharmacy manager will be able to alter the inventory, append and edit seller details, add and enter drugs and categories, generate reports (purchase report, sale report, expense and profit and loss report), make alterations to user accounts except accounts belonging to the owner and be able to alter pharmacy settings.
+
+%%%%%%%%%%%%% DIAGRAM %%%%%%%%%%%%%
+% \newgeometry{top=3mm, left=3mm}
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16.5cm, height=22cm]{diagrams/diagramss/Use Case Diagram/UseCassDiagramDesktopApp3.png}}
+	\caption{Pharmacy (Desktop Application) Use Case Diagram}
+\end{figure}
+% \restoregeometry
+%%%%%%%%%%%%% TABLE %%%%%%%%%%%%%
+\noindent Table 3.5 shows description of Pharmacy (Desktop Application) use case diagram.
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}{|c|cc|}
+\caption{Pharmacy (Desktop Application)}
+\label{tab:pharmacy}\\
+\hline
+\textbf{Use Case Name}                                                                   & \multicolumn{2}{c|}{\textbf{Pharmacy (Desktop Application)}}                                                                                                                                         \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Use case Description}                                                            & \multicolumn{2}{c|}{Pharmacy related activities for pharmacy users}                                                                                                                                  \\ \hline
+\textbf{Actors}                                                                          & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Pharmacy Owner, Pharmacy Manager, and\\ Pharmacy Employee\end{tabular}}                                                                               \\ \hline
+\textbf{Pre-Condition}                                                                   & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Login credentials are required,\\ Pharmacy should have Gul Pharma desktop\\ application installed\end{tabular}}                                         \\ \hline
+\textbf{Post-Condition}                                                                  & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Access to the desktop application to perform\\ pharmacy related tasks\end{tabular}}                                                                   \\ \hline
+\textbf{Main Scenarios}                                                                  & \multicolumn{1}{c|}{\textbf{Serial No}} & \textbf{Steps}                                                                                                                                             \\ \hline
+Register Pharmacy                                                                        & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Using web application, pharmacy owner registers\\ pharmacy and install desktop application\\ upon account approval\end{tabular} \\ \hline
+Generate Invoice                                                                         & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Generate invoices for customers, the system\\ validates invoice products and calculates the bill\end{tabular}                   \\ \hline
+Record Expense                                                                           & \multicolumn{1}{c|}{1}                  & Record expense details daily                                                                                                                               \\ \hline
+\multirow{4}{*}{Manage Online Orders}                                                    & \multicolumn{1}{c|}{1}                  & Check order details                                                                                                                                        \\ \cline{2-3} 
+                                                                                         & \multicolumn{1}{c|}{2}                  & \begin{tabular}[c]{@{}c@{}}Accept and generate invoice new orders,\\ order goes to pending\end{tabular}                                                    \\ \cline{2-3} 
+                                                                                         & \multicolumn{1}{c|}{3}                  & Cancel new order                                                                                                                                           \\ \cline{2-3} 
+                                                                                         & \multicolumn{1}{c|}{4}                  & Complete pending orders                                                                                                                                    \\ \hline
+Track Online Orders                                                                      & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Track online orders by using order id\\ or customer name\end{tabular}                                                           \\ \hline
+\begin{tabular}[c]{@{}c@{}}Add New\\ Stock Purchase\end{tabular}                         & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Enter stock information or upload a file to\\ add stock to inventory\end{tabular}                                               \\ \hline
+Search In Inventory                                                                      & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Search products in inventory by name,\\ formula, and product category\end{tabular}                                              \\ \hline
+\begin{tabular}[c]{@{}c@{}}Make Changes To\\ Inventory\end{tabular}                      & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Change product sale price, public visibility\\ and delivery option\end{tabular}                                                 \\ \hline
+\begin{tabular}[c]{@{}c@{}}Return Expiring\\ Products\end{tabular}                       & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Return products that are getting expire\\ in inventory\end{tabular}                                                             \\ \hline
+Manage Sellers                                                                           & \multicolumn{1}{c|}{1}                  & Add and update seller information                                                                                                                          \\ \hline
+Add New Medicine                                                                         & \multicolumn{1}{c|}{1}                  & Add new medicine to G Pharma medicine list                                                                                                                 \\ \hline
+Add New Batch                                                                            & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Add new batch for a medicine in Gul Pharma\\ medicine category list\end{tabular}                                                  \\ \hline
+\begin{tabular}[c]{@{}c@{}}Submit Change\\ Request For Medicine\\ and Batch\end{tabular} & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Submit any change needed to medicine or\\ medicine batch information\end{tabular}                                               \\ \hline
+\begin{tabular}[c]{@{}c@{}}Add Medicine\\ Categories\end{tabular}                        & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Add new medicine category to Gul Pharma\\ category list\end{tabular}                                                              \\ \hline
+\begin{tabular}[c]{@{}c@{}}Change In Account\\ Profile\end{tabular}                      & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Make changes to personal information and\\ change account password\end{tabular}                                                 \\ \hline
+\multirow{4}{*}{Generate Reports}                                                        & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Generate Purchase Report between\\ user defined date\end{tabular}                                                               \\ \cline{2-3} 
+                                                                                         & \multicolumn{1}{c|}{2}                  & \begin{tabular}[c]{@{}c@{}}Generate Sale Report between\\ user defined date\end{tabular}                                                                   \\ \cline{2-3} 
+                                                                                         & \multicolumn{1}{c|}{3}                  & \begin{tabular}[c]{@{}c@{}}Generate Expense Report between\\ user defined date\end{tabular}                                                                \\ \cline{2-3} 
+                                                                                         & \multicolumn{1}{c|}{4}                  & \begin{tabular}[c]{@{}c@{}}Generate Profit\&Loss Report between\\ user defined date\end{tabular}                                                           \\ \hline
+\begin{tabular}[c]{@{}c@{}}Make Changes To\\ Pharmacy Manager\\ Accounts\end{tabular}    & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Change manager account information\\ and change account status\end{tabular}                                                     \\ \hline
+\begin{tabular}[c]{@{}c@{}}Make Changes To\\ Pharmacy Employee\\ Accounts\end{tabular}   & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Change employee account information\\ and change account status\end{tabular}                                                    \\ \hline
+\begin{tabular}[c]{@{}c@{}}Make Changes To\\ Pharmacy Owner\\ Accounts\end{tabular}      & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Change owner account information\\ and change account status\end{tabular}                                                       \\ \hline
+Pharmacy Settings                                                                        & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Change pharmacy information and\\ default settings\end{tabular}                                                                 \\ \hline
+\end{longtable}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\noindent Figure 3.4 shows a use case diagram which clarifies the interaction of customers/patients with Gul Pharma mobile application. Customers can search for medicine using medicine name or formula and medicine category. Customers can add medicine to cart and place order. Customers can track their order with tacking id.\\
+%%%%%%%%%%%%% DIAGRAM %%%%%%%%%%%%%
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/diagramss/Use Case Diagram/UseCaseDiagramMobileApplicationDesign2.png}}
+	\caption{Customer (Mobile Application) Use Case Diagram}
+\end{figure}
+%%%%%%%%%%%%% TABLE %%%%%%%%%%%%%
+\newpage
+\noindent Table 3.6 shows description of Customer (Mobile Application) use case diagram.
+% Please add the following required packages to your document preamble:
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}{|c|cc|}
+\caption{Customer (Mobile Application)}
+\label{tab:customer}\\
+\hline
+\textbf{Use Case Name}                                         & \multicolumn{2}{c|}{\textbf{Customer (Mobile Application)}}                                                                                                                  \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Use case Description}                                  & \multicolumn{2}{c|}{Search and Order Medicine}                                                                                                                               \\ \hline
+\textbf{Actors}                                                & \multicolumn{2}{c|}{Customer}                                                                                                                                                \\ \hline
+\textbf{Pre-Condition}                                         & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Customers should have Gul Pharma mobile\\ application installed\end{tabular}}                                                   \\ \hline
+\textbf{Post-Condition}                                        & \multicolumn{2}{c|}{Access to Gul Pharma mobile application}                                                                                                                   \\ \hline
+\textbf{Main Scenarios}                                        & \multicolumn{1}{c|}{\textbf{Serial No}} & \textbf{Steps}                                                                                                                     \\ \hline
+Search Medicine                                                & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Search medicine by name or formula with\\ medicine category selected\end{tabular}                       \\ \hline
+\begin{tabular}[c]{@{}c@{}}Add Medicine To\\ Cart\end{tabular} & \multicolumn{1}{c|}{1}                  & Add medicine to cart for online order                                                                                              \\ \hline
+Place Order                                                    & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Enter personal information, finalize the order\\ medicine and place an order for delivery.\end{tabular} \\ \hline
+Track Order                                                    & \multicolumn{1}{c|}{1}                  & Tack online orders using order tracking id                                                                                         \\ \hline
+\end{longtable}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\noindent Figure 3.4 shows a use case diagram which clarifies the interaction of customers/patients with Gul Pharma mobile application. Customers can search for medicine using medicine name or formula and medicine category. Customers can add medicine to cart and place order. Customers can track their order with tacking id.\\
+%%%%%%%%%%%%% DIAGRAM %%%%%%%%%%%%%
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/diagramss/Use Case Diagram/UseCaseDiagramImplementation.png}}
+	\caption{Customer (implementation) Use Case Diagram}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\\
+%%%%%%%%%%%%% DIAGRAM %%%%%%%%%%%%%
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/diagramss/Use Case Diagram/usecaseloginnew.png.jpg}}
+	\caption{Customer (login with credentials) Use Case Diagram}
+\end{figure}
+%%%%%%%%%%%%% TABLE %%%%%%%%%%%%%
+\newpage
+\noindent Table 3.6 shows description of Customer (Mobile Application) use case diagram.
+% Please add the following required packages to your document preamble:
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}{|c|cc|}
+\caption{Customer (Mobile Application)}
+\label{tab:customer}\\
+\hline
+\textbf{Use Case Name}                                         & \multicolumn{2}{c|}{\textbf{Customer (Mobile Application)}}                                                                                                                  \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Use case Description}                                  & \multicolumn{2}{c|}{Search and Order Medicine}                                                                                                                               \\ \hline
+\textbf{Actors}                                                & \multicolumn{2}{c|}{Customer}                                                                                                                                                \\ \hline
+\textbf{Pre-Condition}                                         & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Customers should have Gul Pharma mobile\\ application installed\end{tabular}}                                                   \\ \hline
+\textbf{Post-Condition}                                        & \multicolumn{2}{c|}{Access to Gul Pharma mobile application}                                                                                                                   \\ \hline
+\textbf{Main Scenarios}                                        & \multicolumn{1}{c|}{\textbf{Serial No}} & \textbf{Steps}                                                                                                                     \\ \hline
+Login with\\Credentials                                              & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}User provides username and password;\validated from SQL DB\end{tabular}                       \\ \hline
+\begin{tabular}[c]{@{}c@{}}Forgot Password\\Username\end{tabular} & \multicolumn{1}{c|}{1}                  & User clicks forgot link;\\ system checks email and sends reset link                                                                                              \\ \hline
+Email Link to\\Account Email                                                    & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Unique token link is sent to the registered email.\end{tabular} \\ \hline
+Change Password\\Username                                                   & \multicolumn{1}{c|}{1}                  & User uses reset form to set new password\\or update username                                                                                         \\ \hline
+\end{longtable}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%% DIAGRAM %%%%%%%%%%%%%
+\begin{figure}[H]
+	\centering
+	\fbox{
+		\includegraphics[width=16cm, keepaspectratio=true]{diagrams/diagramss/Use Case Diagram/UseCaseLogin.png}}
+	\caption{Customer (usecase login) Use Case Diagram}
+\end{figure}
+%%%%%%%%%%%%% TABLE %%%%%%%%%%%%%
+\newpage
+\noindent Table 3.6 shows description of Customer (Mobile Application) use case diagram.
+% Please add the following required packages to your document preamble:
+% \usepackage{longtable}
+% Note: It may be necessary to compile the document several times to get a multi-page table to line up properly
+\begin{longtable}{|c|cc|}
+\caption{Customer (usecase login)}
+\label{tab:customer}\\
+\hline
+\textbf{Use Case Name}                                         & \multicolumn{2}{c|}{\textbf{Product Management Module}}                                                                                                                  \\ \hline
+\endfirsthead
+%
+\endhead
+%
+\textbf{Use case Description}                                  & \multicolumn{2}{c|}{Allows admin/operators to add, edit, and categorize products along with batch strength and category}                                                                                                                               \\ \hline
+\textbf{Actors}                                                & \multicolumn{2}{c|}{Admin, Operator}                                                                                                                                                \\ \hline
+\textbf{Pre-Condition}                                         & \multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Customers should have Gul Pharma mobile\\ application installed\end{tabular}}                                                   \\ \hline
+\textbf{Post-Condition}                                        & \multicolumn{2}{c|}{Access to Gul Pharma mobile application}                                                                                                                   \\ \hline
+\textbf{Main Scenarios}                                        & \multicolumn{1}{c|}{\textbf{Serial No}} & \textbf{Steps}                                                                                                                     \\ \hline
+Search Medicine                                                & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Search medicine by name or formula with\\ medicine category selected\end{tabular}                       \\ \hline
+\begin{tabular}[c]{@{}c@{}}Add Medicine To\\ Cart\end{tabular} & \multicolumn{1}{c|}{1}                  & Add medicine to cart for online order                                                                                              \\ \hline
+Place Order                                                    & \multicolumn{1}{c|}{1}                  & \begin{tabular}[c]{@{}c@{}}Enter personal information, finalize the order\\ medicine and place an order for delivery.\end{tabular} \\ \hline
+Track Order                                                    & \multicolumn{1}{c|}{1}                  & Tack online orders using order tracking id                                                                                         \\ \hline
+\end{longtable}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+

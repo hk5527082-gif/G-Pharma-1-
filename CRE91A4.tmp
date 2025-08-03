@@ -1,0 +1,173 @@
+%%%%%%%%%%%%%%%%%% , Timeline %%%%%%%%%%%%%%%%%%%%%
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{report}
+\usepackage[paper=portrait,pagesize]{typearea}
+\usepackage{pdflscape}
+\usepackage{graphicx} 
+\usepackage{pdfpages}
+\usepackage{setspace}
+\usepackage[top=1in, bottom=1.5in, left=1in, right=1in]{geometry}
+\usepackage[USenglish]{babel}
+\usepackage{url}
+
+\usepackage[utf8]{inputenc}
+%\usepackage[square]{natbib}
+\usepackage{hyperref}
+\usepackage{amsmath} 
+\hypersetup{
+    unicode=false,          % non-Latin characters in Acrobat? bookmarks
+    pdftoolbar=true,        % show Acrobat? toolbar?
+    pdfmenubar=true,        % show Acrobat? menu?
+    pdffitwindow=true,     % window fit to page when opened
+    pdfstartview={FitH},    % fits the width of the page to the window
+    pdftitle={Using Text Processing Techniques for Linking News Stories for Digital Preservation},    % title
+    pdfauthor={Muzammil Khan},     % author
+    pdfsubject={PhD Thesis},   % subject of the document
+    pdfcreator={Creator},   % creator of the document
+    pdfproducer={Producer}, % producer of the document
+    pdfkeywords={News Preservation} {Similarity Measures} {Dual Language} {Urdu English} {Urdu Dictionary} {Linking News} {News Archive}, 
+								% list of keywords
+    pdfnewwindow=true,      % links in new window
+    colorlinks=true,       % false: boxed links; true: colored links
+    linkcolor=blue,          % color of internal links
+    citecolor=green,        % color of links to bibliography
+    filecolor=magenta,      % color of file links
+    urlcolor=cyan           % color of external links
+}
+\usepackage{cite}
+\def\itemizeSKIP{\vspace{-12pt}}
+
+%////////// new packages //////////////////////////////////
+\usepackage{bchart}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amssymb}
+\setcounter{tocdepth}{3}
+\usepackage{float}
+\usepackage{arabtex} 
+\usepackage{longtable}
+\usepackage{array} 
+%\usepackage[table]{xcolor}
+
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{titlesec}
+\usepackage{hanging}
+\usepackage{setspace}
+\usepackage[compact]{titlesec}
+
+%\titlespacing{\section}{2pt}{*0}{*0}
+\titlespacing{\subsection}{0pt}{*0}{*0}
+\titlespacing{\subsubsection}{0pt}{*0}{*0}
+
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{5\p@}% %%% removed!
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \huge\bfseries \@chapapp\space \thechapter
+        \par\nobreak
+        \vskip 15\p@
+     \fi
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 12\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{10\p@}% %%% removed!
+  {\parindent \z@ \raggedright
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries  #1\par\nobreak
+    \vskip 20\p@
+  }}
+\makeatother
+
+%//////////// for back referencing ////////////////////////
+
+\begin{document}
+
+%////////// Title Page /////////////////////////////////////
+\input{TitlePage}
+
+%////////////////// Front Pages ///////////////////////////
+\input{FrontPages}
+%
+
+\pagenumbering{roman}
+\chapter*{Dedication} 
+\dedication
+\clearpage
+  
+\addcontentsline{toc}{chapter}{Declaration}	
+\chapter*{Declaration} 
+\declaration
+\clearpage
+
+ 
+\addcontentsline{toc}{chapter}{Abstract}
+\chapter*{Abstract}
+\abstracttext
+\clearpage
+
+
+
+\addcontentsline{toc}{chapter}{Acknowledgment}
+\chapter*{Acknowledgment}
+\acknowledgementtext
+\clearpage
+
+\renewcommand{\contentsname}{Table of Contents}
+\addcontentsline{toc}{chapter}{Table of Contents}
+\tableofcontents 
+\clearpage
+
+
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables 
+\clearpage
+
+
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+
+\chapter*{List of Abbreviations}
+\abbreviationsList
+\clearpage
+
+\addcontentsline{toc}{chapter}{Conclusion}	
+\chapter*{Conclusion} 
+\conclusion
+\clearpage
+
+\pagenumbering{arabic}
+
+\input{Chapter_1}
+\input{Chapter_2}
+\input{Chapter_3}
+\input{Chapter_4}
+\input{Chapter_5}
+\include{Chapter_6 (Optional)}
+
+
+
+%\input{Chapter_7}
+
+%\input{appendixOne} % for pdf files
+
+\clearpage
+
+\appendix
+\include{appendixOne}
+%\include{appendixThree}
+%\include{appendixTwo}
+
+\bibliographystyle{apalike-url}
+%\bibliographystyle{ieeetr}
+
+\bibliography{Bibliography}
+
+\end{document}

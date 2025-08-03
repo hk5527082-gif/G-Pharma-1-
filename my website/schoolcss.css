@@ -1,0 +1,295 @@
+body {
+background-color: aliceblue;
+}
+.clip {
+    border-radius: 50%;
+    height: 85px;
+    width: 85px;
+}
+header img {
+    height: 100px;
+    width: 100px;
+}
+nav {
+    overflow: hidden;
+    background-color: lightslategray;
+    height: 50px;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+nav a {
+    font-size: 13px;
+    padding: 30px 20px;
+    color: antiquewhite;
+    background-color:peru;
+}
+nav a:hover {
+    background-color:chocolate;
+}
+header {
+    background-color: papayawhip;
+    display: flex;
+}
+header h1 {
+    padding-left: 36.8%;
+}
+ nav button {
+    float: right;
+    margin: 4px;
+    padding: 7px;
+    border-radius: 3px;
+    background-color: rgb(49,94,94);
+   
+    color: white;
+}
+button:hover {
+    background-color: rgb(185,94,94)
+}
+.texting {
+    display: flex;
+}
+.text {
+    background-color: gray;
+    text-align: center;
+    margin: 1%;
+    padding-left: 10px
+}
+.image img {
+    height: 250px;
+    width: 250px;
+}
+.image {
+    padding-right: 10%
+}
+
+
+.Container {
+    width: 300px;
+    height: 300px;
+    background-color: bisque;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .Card {
+    width: 300px;
+    height: 450px;
+    background-color: rgb(203, 198, 190);
+  }
+  .card__img {
+    width: 300px;
+    height: 250px;
+  }
+  .card__img img {
+    width: 300px;
+    height: 250px;
+    position: relative;
+  }
+  .card__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 5px;
+    padding: 0px 8px;
+    
+  }
+  
+   
+ .card__text h4 {
+    
+    font-size: 17px;
+    text-align: top;
+    
+  }
+  
+
+  .Container {
+    width: 100%;
+    height: 100vh;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .Card {
+    width: 300px;
+    height: 450px;
+    background-color: rgb(203, 198, 190);
+  }
+  .card__img {
+    width: 300px;
+    height: 250px;
+  }
+  .card__img img {
+    width: 300px;
+    height: 250px;
+    position: relative;
+  }
+  .card__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 5px;
+    padding: 0px 8px;
+    
+  }
+
+   
+   
+   .card__text h4 {
+    
+    font-size: 17px;
+    text-align: top;
+    
+  }
+  
+
+
+  .Container {
+    width: 100%;
+    height: 100vh;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .Card {
+    width: 300px;
+    height: 450px;
+    background-color: rgb(203, 198, 190);
+  }
+  .card__img {
+    width: 300px;
+    height: 250px;
+  }
+  .card__img img {
+    width: 300px;
+    height: 250px;
+    position: relative;
+  }
+  .card__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 5px;
+    padding: 0px 8px;
+    
+  }
+  
+
+ .card__text h4 {
+    
+    font-size: 17px;
+    text-align: top;
+    
+  }
+  .card__text button {
+    padding: 6px;
+    border: 2px rgb(101, 65, 47) solid;
+    color: rgb(29, 29, 82);
+    border-radius: 3px;
+    font-weight: bold;
+  }
+  .card__text button:hover {
+    border: 2px rgb(255, 196, 0) solid;
+    color: white;
+    background-color: rgb(195, 0, 255);
+  }
+
+footer {
+  
+   color: aliceblue;
+   overflow: hidden;
+
+}
+.fa {
+    padding: 20px;
+    font-size: 30px;
+    width: 50px;
+    text-align: center;
+    text-decoration: none;
+  }
+  
+  
+  .fa:hover {
+    opacity: 0.6;
+  }
+  
+ 
+  .fa-facebook-official {
+    background: #3264d1;
+    
+  }
+  
+ 
+  .fa-twitter {
+    background: #55ACEE;
+    
+  }
+  .fa-whatsapp {
+    background: lightgreen;
+    color: green;
+    
+  }
+  
+  ############################################################
+
+  .Container{
+    height: 200px;
+    width: 300px;
+    display: flex;
+    background-color: burlywood;
+    color: tomato;
+    flex-direction: column;
+    padding: 7px;
+    border: 3px;
+    margin: 2px;
+
+  }
+
+
+  .Card{
+    width: 200px;
+    height: 300px;
+    align-items: flex-start;
+    align-content: center;
+    display: block;
+    background-color: teal;
+    color: beige;
+    
+  }
+  .card__img {
+    background-color: white;
+    color: wheat;
+    align-content: center;
+    opacity: 2px;
+    align-items: flex-end;
+    
+  }
+  .image{
+    background-color: tomato;
+    color: transparent;
+    display: flex;
+    align-content: flex-start;
+    align-self: center;
+    height: 300px;
+    font-weight: 100px;
+  }
+  .card__text {
+    background-color: #fff;
+    color: bisque;
+    line-height: inherit;
+    align-items: center;
+    height: 40px;
+    width: 42px;
+    font-size: large;
+
+  }
+  .fa-whatsapp {
+    height: 10px;
+    width: 10px;
+    color: aquamarine;
+  }
